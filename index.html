@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centre de Biologie Riad Ennakhil — Laboratoire d'Analyses Médicales à Rabat</title>
+  <meta name="description" content="Laboratoire d'analyses de biologie médicale à Rabat. Ouvert 24h/24 - 7j/7. Résultats fiables, délais rapides, biologistes disponibles." />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon_32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="images/favicon_64.png" />
+  <link rel="apple-touch-icon" href="images/favicon_64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────── */
+    :root {
+      /* Brand palette — extracted from logo */
+      --blue:        #78A0DC;
+      --blue-mid:    #5A86C0;
+      --blue-dark:   #3A6494;
+      --blue-light:  #EBF2FA;
+      --teal:        #00A0A0;
+      --teal-dark:   #007878;
+      --teal-light:  #E6F5F5;
+
+      /* Neutrals */
+      --ink:         #1A2E3B;
+      --ink-mid:     #3D5A6F;
+      --ink-muted:   #6B849A;
+      --ink-faint:   #9AAFC0;
+      --surface:     #F5F9FC;
+      --border:      #D8E8F0;
+      --border-light:#EDF4F8;
+      --white:       #FFFFFF;
+
+      /* Shadows */
+      --shadow-xs:   0 1px 4px rgba(58,100,148,0.06);
+      --shadow-sm:   0 2px 12px rgba(58,100,148,0.08);
+      --shadow-md:   0 6px 28px rgba(58,100,148,0.10);
+      --shadow-lg:   0 16px 56px rgba(58,100,148,0.12);
+
+      /* Radius */
+      --r-sm: 8px;
+      --r-md: 14px;
+      --r-lg: 20px;
+      --r-xl: 28px;
+
+      /* Spacing */
+      --section-y: 96px;
+    }
+
+    /* ─── RESET ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 99px; }
+
+    /* ─── UTILITIES ──────────────────────────────── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .section-pad { padding: var(--section-y) 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* Section labels */
+    .label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px;
+    }
+    .label::before { content: ''; width: 20px; height: 2px; background: var(--teal); border-radius: 2px; }
+
+    .h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
+    .h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+    .h3 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; color: var(--ink); }
+    .body-lg { font-size: 1.05rem; line-height: 1.75; color: var(--ink-mid); }
+    .body-sm { font-size: 0.875rem; line-height: 1.7; color: var(--ink-muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.9rem; font-weight: 600; border-radius: 99px;
+      padding: 0.7rem 1.5rem; border: none; transition: all 0.22s ease;
+      white-space: nowrap; cursor: pointer;
+    }
+    .btn-primary { background: var(--blue-dark); color: var(--white); box-shadow: 0 4px 16px rgba(58,100,148,0.25); }
+    .btn-primary:hover { background: var(--blue-mid); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(58,100,148,0.3); }
+    .btn-outline { background: transparent; color: var(--blue-dark); border: 1.5px solid var(--blue-dark); }
+    .btn-outline:hover { background: var(--blue-light); }
+    .btn-teal { background: var(--teal); color: var(--white); box-shadow: 0 4px 16px rgba(0,160,160,0.25); }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,160,160,0.32); }
+    .btn-white { background: var(--white); color: var(--blue-dark); box-shadow: var(--shadow-sm); }
+    .btn-white:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ─── NAVBAR ─────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 68px;
+      display: flex; align-items: center;
+      padding: 0 24px;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    #nav.solid {
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border-light), var(--shadow-xs);
+    }
+    .nav-inner {
+      max-width: 1140px; margin: 0 auto; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; height: 44px; }
+    .nav-logo img { height: 44px; width: auto; object-fit: contain; }
+
+    .nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-menu a {
+      font-size: 0.875rem; font-weight: 500; color: var(--ink-mid);
+      padding: 0.45rem 0.85rem; border-radius: var(--r-sm);
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-menu a:hover { color: var(--blue-dark); background: var(--blue-light); }
+    /* on transparent nav (hero), white text */
+    #nav:not(.solid) .nav-menu a { color: rgba(255,255,255,0.82); }
+    #nav:not(.solid) .nav-menu a:hover { color: white; background: rgba(255,255,255,0.12); }
+    #nav:not(.solid) .btn-white { background: white; color: var(--blue-dark); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-tel {
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--ink-mid); display: flex; align-items: center; gap: 6px;
+    }
+    #nav:not(.solid) .nav-tel { color: rgba(255,255,255,0.9); }
+    .nav-tel svg { width: 15px; height: 15px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; background: none; border: none;
+      width: 40px; height: 40px;
+      flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; border-radius: 2px;
+      background: var(--ink); transition: all 0.3s;
+    }
+    #nav:not(.solid) .hamburger span { background: white; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-nav {
+      display: none; position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: var(--white); z-index: 850; padding: 24px;
+      flex-direction: column; gap: 4px;
+      overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a:not(.btn) {
+      font-size: 1.1rem; font-weight: 600; color: var(--ink);
+      padding: 14px 16px; border-radius: var(--r-md);
+      border-bottom: 1px solid var(--border-light); display: block;
+    }
+    .mobile-nav a:not(.btn):hover { background: var(--blue-light); color: var(--blue-dark); }
+    .mobile-nav .btn { margin-top: 12px; justify-content: center; padding: 1rem; font-size: 1rem; width: 100%; }
+
+    /* ─── HERO WRAPPER ──────────────────────────── */
+    #accueil { line-height: 0; font-size: 0; } /* remove inline-block gaps */
+    #accueil > * { line-height: 1.6; font-size: 1rem; }
+
+    .btn-outline-hero:hover {
+      background: rgba(255,255,255,0.10) !important;
+      border-color: rgba(255,255,255,0.5) !important;
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; align-items: center;
+      background: linear-gradient(160deg, #1A2E3B 0%, #2C4A62 55%, #1E3A50 100%);
+      overflow: hidden;
+    }
+    /* Subtle teal line accent */
+    #hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--teal) 30%, var(--blue) 70%, transparent);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: center;
+      padding-top: 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,160,160,0.15); border: 1px solid rgba(0,160,160,0.3);
+      color: #4DD0D0; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 20px;
+    }
+    .badge-pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--teal);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800;
+      line-height: 1.15; letter-spacing: -0.025em;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .hero-title em { font-style: normal; color: #8EC4E8; }
+    .hero-desc { font-size: 1.05rem; color: rgba(255,255,255,0.62); line-height: 1.75; margin-bottom: 32px; max-width: 480px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-stats {
+      display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 32px;
+    }
+    .h-stat { padding: 0 28px 0 0; }
+    .h-stat:first-child { padding-left: 0; }
+    .h-stat + .h-stat { border-left: 1px solid rgba(255,255,255,0.08); padding-left: 28px; }
+    .h-stat-num { font-size: 1.8rem; font-weight: 800; color: white; letter-spacing: -0.02em; line-height: 1; }
+    .h-stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+    /* Hero image panel */
+    .hero-visual { position: relative; }
+    .hero-img-wrap {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      height: 460px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,46,59,0.55) 0%, transparent 55%);
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    /* Floating card on image */
+    .hero-float {
+      position: absolute; bottom: 24px; left: 24px; right: 24px; z-index: 2;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-float-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--teal); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hero-float-icon svg { width: 22px; height: 22px; fill: white; }
+    .hero-float strong { display: block; color: white; font-size: 0.9rem; font-weight: 600; }
+    .hero-float span { color: rgba(255,255,255,0.6); font-size: 0.78rem; }
+
+    /* ─── TRUST BAR ──────────────────────────────── */
+    #trust {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-light);
+      padding: 20px 0;
+    }
+    .trust-items {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem; font-weight: 600; color: var(--ink-mid);
+    }
+    .trust-item svg { width: 20px; height: 20px; stroke: var(--teal); fill: none; flex-shrink: 0; }
+    .trust-sep { width: 1px; height: 24px; background: var(--border); flex-shrink: 0; }
+
+    /* ─── SECTION HEADER ─────────────────────────── */
+    .sec-hd { margin-bottom: 56px; }
+    .sec-hd.center { text-align: center; }
+    .sec-hd.center .label { justify-content: center; }
+    .sec-hd.center p { max-width: 560px; margin: 12px auto 0; }
+    .sec-hd p { margin-top: 12px; color: var(--ink-mid); font-size: 1rem; line-height: 1.7; }
+
+    /* ─── STATS BAND ─────────────────────────────── */
+    #stats {
+      background: var(--blue-dark);
+      padding: 64px 0;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4,1fr);
+    }
+    .stat-cell {
+      text-align: center; padding: 0 20px;
+      border-right: 1px solid rgba(255,255,255,0.10);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-n { font-size: 2.6rem; font-weight: 800; color: white; letter-spacing: -0.03em; line-height: 1; }
+    .stat-n span { color: #8EC4E8; }
+    .stat-l { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 8px; }
+    .stat-s { font-size: 0.75rem; color: rgba(255,255,255,0.25); margin-top: 3px; }
+
+    /* ─── SERVICES ───────────────────────────────── */
+    #services { background: var(--surface); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .srv-card {
+      background: var(--white); border: 1px solid var(--border-light);
+      border-radius: var(--r-lg); padding: 28px;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .srv-card:hover { box-shadow: var(--shadow-md); border-color: var(--border); transform: translateY(-3px); }
+    .srv-icon {
+      width: 50px; height: 50px; border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .srv-icon svg { width: 26px; height: 26px; }
+    .srv-icon.blue   { background: var(--blue-light); }   .srv-icon.blue svg   { stroke: var(--blue-dark); fill: none; }
+    .srv-icon.teal   { background: var(--teal-light); }   .srv-icon.teal svg   { stroke: var(--teal-dark); fill: none; }
+    .srv-icon.slate  { background: #EDF2F7; }              .srv-icon.slate svg  { stroke: #475569; fill: none; }
+    .srv-icon.indigo { background: #EEF0FF; }              .srv-icon.indigo svg { stroke: #4F46E5; fill: none; }
+    .srv-icon.rose   { background: #FFF0F3; }              .srv-icon.rose svg   { stroke: #E11D48; fill: none; }
+    .srv-icon.sky    { background: #E8F6FF; }              .srv-icon.sky svg    { stroke: #0284C7; fill: none; }
+    .srv-name { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .srv-desc { font-size: 0.855rem; color: var(--ink-muted); line-height: 1.65; }
+    .srv-meta {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-light);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .srv-delay { font-size: 0.78rem; color: var(--ink-faint); display: flex; align-items: center; gap: 5px; }
+    .srv-delay svg { width: 13px; height: 13px; stroke: var(--ink-faint); fill: none; }
+    .srv-more { font-size: 0.8rem; font-weight: 600; color: var(--blue-mid); display: flex; align-items: center; gap: 4px; }
+    .srv-more svg { width: 13px; height: 13px; stroke: var(--blue-mid); fill: none; transition: transform 0.2s; }
+    .srv-card:hover .srv-more svg { transform: translateX(3px); }
+
+    /* ─── ABOUT ──────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-photos { position: relative; }
+    .photo-stack {
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 10px;
+    }
+    .photo-main { grid-row: 1 / 3; border-radius: var(--r-lg); overflow: hidden; }
+    .photo-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .photo-main:hover img { transform: scale(1.03); }
+    .photo-sm { border-radius: var(--r-md); overflow: hidden; }
+    .photo-sm img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .photo-sm:hover img { transform: scale(1.03); }
+    .about-tag {
+      position: absolute; bottom: -18px; right: -18px;
+      background: var(--teal); color: white;
+      border-radius: var(--r-md); padding: 18px 22px; text-align: center;
+      box-shadow: 0 8px 28px rgba(0,160,160,0.28);
+    }
+    .about-tag-n { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+    .about-tag-l { font-size: 0.75rem; font-weight: 600; opacity: 0.85; margin-top: 3px; }
+    .about-list { list-style: none; margin: 24px 0 32px; }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem; color: var(--ink-mid);
+    }
+    .about-list li:last-child { border-bottom: none; }
+    .chk {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .chk svg { width: 11px; height: 11px; stroke: var(--teal-dark); fill: none; stroke-width: 3; }
+
+    /* ─── HOW IT WORKS ───────────────────────────── */
+    #parcours { background: var(--surface); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; position: relative; }
+    /* Connector line */
+    .steps::before {
+      content: '';
+      position: absolute; top: 27px; left: 8%; right: 8%;
+      height: 1px; background: var(--border);
+    }
+    .step { text-align: center; position: relative; z-index: 1; }
+    .step-num {
+      width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--white); border: 2px solid var(--border);
+      font-size: 1.05rem; font-weight: 700; color: var(--ink-muted);
+      transition: all 0.3s; box-shadow: var(--shadow-xs);
+    }
+    .step:hover .step-num { background: var(--blue-dark); color: white; border-color: var(--blue-dark); box-shadow: 0 4px 16px rgba(58,100,148,0.3); }
+    .step-t { font-size: 0.95rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .step-d { font-size: 0.83rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* ─── PREPARATION ────────────────────────────── */
+    #prep { background: var(--white); }
+    .prep-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .prep-card {
+      border: 1px solid var(--border-light); border-radius: var(--r-lg); padding: 28px;
+      transition: all 0.25s;
+    }
+    .prep-card:hover { border-color: var(--blue); box-shadow: var(--shadow-sm); }
+    .prep-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .prep-ico {
+      width: 46px; height: 46px; border-radius: var(--r-sm);
+      background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .prep-ico svg { width: 22px; height: 22px; stroke: var(--blue-dark); fill: none; stroke-width: 1.8; }
+    .prep-head h3 { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+    .prep-head p  { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
+    .prep-items { list-style: none; }
+    .prep-items li {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 0; border-bottom: 1px dashed var(--border-light);
+      font-size: 0.855rem; color: var(--ink-mid);
+    }
+    .prep-items li:last-child { border-bottom: none; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-mid); flex-shrink: 0; margin-top: 7px; }
+
+    /* ─── CONVENTIONS ────────────────────────────── */
+    #conventions { background: var(--surface); padding: 56px 0; }
+    .conv-label { text-align: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 24px; }
+    .conv-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; flex-wrap: wrap;
+    }
+    .conv-logo {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 10px 20px;
+      font-size: 0.88rem; font-weight: 700; color: var(--ink-mid);
+      letter-spacing: 0.03em; transition: all 0.2s;
+    }
+    .conv-logo:hover { border-color: var(--blue); color: var(--blue-dark); box-shadow: var(--shadow-xs); }
+
+    /* ─── APPOINTMENT ────────────────────────────── */
+    #rdv {
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+    #rdv::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 10% 50%, rgba(120,160,220,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 50%, rgba(0,160,160,0.07) 0%, transparent 55%);
+    }
+    .rdv-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: start; position: relative; z-index: 1; }
+    .rdv-info .label { color: #4DD0D0; }
+    .rdv-info .label::before { background: #4DD0D0; }
+    .rdv-info .h2 { color: white; margin-bottom: 16px; }
+    .rdv-info p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.75; margin-bottom: 28px; }
+    .rdv-feats { list-style: none; }
+    .rdv-feats li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 0.875rem; color: rgba(255,255,255,0.7); }
+    .rdv-feats li svg { width: 17px; height: 17px; stroke: var(--teal); fill: none; flex-shrink: 0; }
+
+    /* Form card */
+    .form-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--r-xl); padding: 36px;
+    }
+    .form-card h3 { font-size: 1.15rem; font-weight: 700; color: white; margin-bottom: 4px; }
+    .form-card .sub { font-size: 0.83rem; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 6px; }
+    .fg.full { grid-column: 1 / -1; }
+    .fg label { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+    .fg input, .fg select, .fg textarea {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--r-sm); color: white; font-size: 0.875rem;
+      padding: 11px 14px; outline: none; transition: border 0.2s, background 0.2s;
+      font-family: inherit; width: 100%;
+    }
+    .fg input::placeholder { color: rgba(255,255,255,0.25); }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: rgba(120,160,220,0.5);
+      background: rgba(255,255,255,0.09);
+    }
+    .fg select option { background: #1A2E3B; }
+    .fg textarea { resize: vertical; min-height: 80px; }
+    .btn-submit {
+      width: 100%; margin-top: 8px;
+      background: var(--teal); color: white; border: none;
+      padding: 14px; border-radius: var(--r-md);
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      transition: all 0.25s; box-shadow: 0 4px 18px rgba(0,160,160,0.3);
+      font-family: inherit;
+    }
+    .btn-submit:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,160,160,0.4); }
+
+    /* ─── URGENCE ────────────────────────────────── */
+    #urgence {
+      background: #B91C1C; padding: 20px 24px;
+    }
+    .urgence-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .urgence-left { display: flex; align-items: center; gap: 14px; }
+    .urg-icon {
+      width: 44px; height: 44px; background: rgba(255,255,255,0.12);
+      border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+    }
+    .urg-icon svg { width: 22px; height: 22px; fill: white; }
+    .urg-text strong { display: block; color: white; font-size: 1rem; font-weight: 700; }
+    .urg-text span { color: rgba(255,255,255,0.72); font-size: 0.83rem; }
+    .urg-phone { font-size: 1.6rem; font-weight: 800; color: white; letter-spacing: 0.03em; }
+    .btn-urg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.45);
+      font-weight: 600; font-size: 0.875rem; padding: 10px 20px;
+      border-radius: 99px; text-decoration: none; transition: all 0.22s;
+      white-space: nowrap;
+    }
+    .btn-urg:hover { background: white; color: #B91C1C; }
+    .btn-urg svg { width: 15px; height: 15px; }
+
+    /* ─── CONTACT ────────────────────────────────── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .contact-details h3 { font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .contact-details .sub { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7; margin-bottom: 32px; }
+    .cd-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--border-light);
+    }
+    .cd-item:last-child { border-bottom: none; }
+    .cd-icon {
+      width: 42px; height: 42px; border-radius: var(--r-sm);
+      background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .cd-icon svg { width: 19px; height: 19px; stroke: var(--blue-dark); fill: none; stroke-width: 1.8; }
+    .cd-lbl { font-size: 0.72rem; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .cd-val { font-size: 0.9rem; color: var(--ink); font-weight: 500; line-height: 1.5; }
+
+    /* Map */
+    .map-box {
+      border-radius: var(--r-lg); overflow: hidden;
+      border: 1px solid var(--border-light);
+      height: 420px; background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    }
+    .map-box svg { width: 44px; height: 44px; stroke: var(--blue); fill: none; opacity: 0.4; }
+    .map-box p { font-size: 0.85rem; color: var(--ink-muted); text-align: center; max-width: 260px; }
+    .map-box a {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.875rem; font-weight: 600; color: var(--blue-dark);
+      border: 1.5px solid var(--blue-dark); border-radius: 99px; padding: 9px 18px;
+      transition: all 0.22s;
+    }
+    .map-box a:hover { background: var(--blue-dark); color: white; }
+    .map-box a svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background: #111B26;
+      padding: 72px 24px 40px;
+    }
+    .footer-grid {
+      max-width: 1140px; margin: 0 auto;
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr;
+      gap: 48px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--r-md);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+    }
+    .footer-brand .logo-wrap img { height: 48px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+    .footer-brand .logo-wrap .logo-name {
+      display: flex; flex-direction: column; line-height: 1.25;
+    }
+    .footer-brand .logo-wrap .logo-name strong { font-size: 0.95rem; font-weight: 700; color: rgba(255,255,255,0.90); }
+    .footer-brand .logo-wrap .logo-name span   { font-size: 0.78rem; color: rgba(255,255,255,0.50); font-weight: 400; }
+    .footer-brand p { font-size: 0.855rem; color: rgba(255,255,255,0.38); line-height: 1.75; margin-bottom: 20px; max-width: 300px; }
+    .footer-socials { display: flex; gap: 8px; }
+    .soc-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .soc-btn:hover { background: var(--blue-mid); }
+    .soc-btn svg { width: 17px; height: 17px; fill: rgba(255,255,255,0.55); }
+    .soc-btn:hover svg { fill: white; }
+
+    .footer-col h4 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35);
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li + li { margin-top: 10px; }
+    .footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    .footer-hours { font-size: 0.875rem; color: rgba(255,255,255,0.45); line-height: 1.9; }
+    .open-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 700;
+      background: rgba(0,160,160,0.15); color: #4DD0D0;
+      border: 1px solid rgba(0,160,160,0.25); border-radius: 99px;
+      padding: 4px 10px; margin-bottom: 12px; letter-spacing: 0.04em;
+    }
+    .open-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s ease infinite; }
+
+    .footer-bottom {
+      max-width: 1140px; margin: 32px auto 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.8rem; color: rgba(255,255,255,0.2);
+      flex-wrap: wrap; gap: 10px;
+    }
+
+    /* ─── GALLERY ────────────────────────────────── */
+    #galerie { background: var(--surface); }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(12,1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+    }
+    .gal-item { border-radius: var(--r-md); overflow: hidden; position: relative; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .gal-item:hover img { transform: scale(1.05); }
+    .gal-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(26,46,59,0.3); opacity: 0; transition: opacity 0.3s;
+      border-radius: var(--r-md);
+    }
+    .gal-item:hover::after { opacity: 1; }
+    .g1 { grid-column: 1/5; grid-row: 1/3; }
+    .g2 { grid-column: 5/8; grid-row: 1/2; }
+    .g3 { grid-column: 8/13; grid-row: 1/2; }
+    .g4 { grid-column: 5/9; grid-row: 2/3; }
+    .g5 { grid-column: 9/13; grid-row: 2/3; }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding-top: 96px; }
+      .hero-visual { display: none; }
+      .stats-row { grid-template-columns: repeat(2,1fr); }
+      .stat-cell { padding: 20px 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+      .stat-cell:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
+      .stat-cell:last-child { border-bottom: none; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-photos { order: -1; max-width: 540px; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .steps::before { display: none; }
+      .rdv-grid { grid-template-columns: 1fr; gap: 48px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+      .g1 { grid-column: 1/2; grid-row: 1/3; }
+      .g2 { grid-column: 2/3; grid-row: 1/2; }
+      .g3 { grid-column: 2/3; grid-row: 2/3; }
+      .g4 { grid-column: 1/2; grid-row: 3/4; }
+      .g5 { grid-column: 2/3; grid-row: 3/4; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --section-y: 64px; }
+      .hamburger { display: flex; }
+      .nav-menu, .nav-tel { display: none; }
+      #nav:not(.solid) .btn-white { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .prep-grid { grid-template-columns: 1fr; }
+      .frow { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .trust-sep { display: none; }
+      .trust-items { gap: 16px; justify-content: flex-start; }
+      .urgence-inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .urg-phone { font-size: 1.3rem; }
+      .h-stat-num { font-size: 1.5rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .about-tag { bottom: 10px; right: 10px; padding: 12px 16px; }
+      .about-tag-n { font-size: 1.5rem; }
+      .gal-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 180px); }
+      .g1,.g2,.g3,.g4,.g5 { grid-column: 1/2; grid-row: auto; }
+      .steps { grid-template-columns: 1fr; }
+      .sec-hd { margin-bottom: 36px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { justify-content: center; }
+      .hero-stats { gap: 0; flex-wrap: wrap; }
+      .h-stat { border-left: none !important; padding-left: 0 !important; padding-right: 20px; margin-bottom: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Centre de Biologie Riad Ennakhil — Accueil">
+      <img src="images/logo.png" alt="Centre de Biologie Riad Ennakhil" />
+    </a>
+
+    <ul class="nav-menu" role="list">
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#services">Nos Analyses</a></li>
+      <li><a href="#parcours">Votre Parcours</a></li>
+      <li><a href="#prep">Préparer votre Visite</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="tel:0537715354" class="nav-tel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        05 37 71 53 54
+      </a>
+      <a href="#rdv" class="btn btn-white">Prendre Rendez-vous</a>
+    </div>
+
+    <button class="hamburger" id="ham" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-nav" id="drawer" role="dialog" aria-modal="true" aria-label="Navigation mobile">
+  <a href="#about" class="drawer-link">À Propos</a>
+  <a href="#services" class="drawer-link">Nos Analyses</a>
+  <a href="#parcours" class="drawer-link">Votre Parcours</a>
+  <a href="#prep" class="drawer-link">Préparer votre Visite</a>
+  <a href="#galerie" class="drawer-link">Galerie</a>
+  <a href="#contact" class="drawer-link">Contact</a>
+  <a href="#rdv" class="btn btn-teal">Prendre Rendez-vous</a>
+  <a href="tel:0537715354" class="btn btn-outline" style="justify-content:center; margin-top:8px;">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    05 37 71 53 54
+  </a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+<section id="accueil">
+  <div id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <!-- Text -->
+        <div>
+          <div class="hero-badge">
+            <span class="badge-pulse"></span>
+            Ouvert 24h/24 — 7j/7
+          </div>
+          <h1 class="hero-title">
+            La précision au service<br>
+            de <em>votre santé</em>
+          </h1>
+          <p class="hero-desc">
+            Laboratoire d'analyses de biologie médicale situé à Rabat, au cœur du Riad Ennakhil.
+            Résultats fiables, délais rapides, biologistes toujours disponibles.
+          </p>
+          <div class="hero-ctas">
+            <a href="#rdv" class="btn btn-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Prendre Rendez-vous
+            </a>
+            <a href="#prep" class="btn btn-outline-hero" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(255,255,255,0.82);border:1.5px solid rgba(255,255,255,0.28);font-size:0.9rem;font-weight:600;border-radius:99px;padding:0.7rem 1.5rem;transition:all 0.22s;white-space:nowrap;">
+              Préparer ma visite
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="h-stat"><div class="h-stat-num">24/7</div><div class="h-stat-lbl">Disponibilité</div></div>
+            <div class="h-stat"><div class="h-stat-num">50 000<span style="font-size:1rem">+</span></div><div class="h-stat-lbl">Analyses / an</div></div>
+            <div class="h-stat"><div class="h-stat-num">15<span style="font-size:1rem">+</span></div><div class="h-stat-lbl">Spécialités</div></div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="images/lab1.png" alt="Laboratoire Centre de Biologie Riad Ennakhil" loading="eager" />
+          </div>
+          <div class="hero-float">
+            <div class="hero-float-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>Résultats le jour-même</strong>
+              <span>Pour les prélèvements du matin avant 17h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust bar -->
+  <div id="trust">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Analyses certifiées
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Résultats rapides &amp; fiables
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Prélèvements à domicile
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Résultats par WhatsApp &amp; email
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          Biologistes toujours disponibles
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     STATS
+═══════════════════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-cell reveal">
+        <div class="stat-n" data-target="50000" data-suffix="+">&nbsp;</div>
+        <div class="stat-l">Analyses Annuelles</div>
+        <div class="stat-s">Toutes spécialités confondues</div>
+      </div>
+      <div class="stat-cell reveal" style="transition-delay:.08s">
+        <div class="stat-n" data-target="15" data-suffix="+">&nbsp;</div>
+        <div class="stat-l">Disciplines Médicales</div>
+        <div class="stat-s">Couverture complète</div>
+      </div>
+      <div class="stat-cell reveal" style="transition-delay:.16s">
+        <div class="stat-n" data-target="24" data-suffix="/7">&nbsp;</div>
+        <div class="stat-l">Disponibilité</div>
+        <div class="stat-s">Urgences incluses</div>
+      </div>
+      <div class="stat-cell reveal" style="transition-delay:.24s">
+        <div class="stat-n" data-target="4" data-suffix="h">&nbsp;</div>
+        <div class="stat-l">Délai Moyen</div>
+        <div class="stat-s">Pour analyses courantes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════════════════ -->
+<section id="services" class="section-pad">
+  <div class="container">
+    <div class="sec-hd center reveal">
+      <div class="label">Nos Analyses</div>
+      <h2 class="h2">Un plateau technique complet<br>pour toutes vos analyses</h2>
+      <p>De la biochimie courante aux explorations spécialisées — nous couvrons l'ensemble des disciplines de la biologie médicale.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="srv-card reveal">
+        <div class="srv-icon blue">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="srv-name">Biochimie &amp; Immunochimie</div>
+        <div class="srv-desc">Bilan métabolique, glycémie, lipidogramme, bilan hépatique, rénal, ferritine, vitamines et marqueurs immunochimiques courants et spécialisés.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 2–4h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="srv-card reveal" style="transition-delay:.07s">
+        <div class="srv-icon teal">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+        </div>
+        <div class="srv-name">Sérologie &amp; Auto-immunité</div>
+        <div class="srv-desc">Marqueurs infectieux, sérologies virales et bactériennes, auto-anticorps, bilan immunologique complet pour maladies auto-immunes.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 4–24h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="srv-card reveal" style="transition-delay:.14s">
+        <div class="srv-icon slate">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 019-9"/></svg>
+        </div>
+        <div class="srv-name">Hormonologie</div>
+        <div class="srv-desc">Bilan thyroïdien (TSH, T3, T4), hormones reproductives (FSH, LH, Estradiol, Progestérone, Testostérone), cortisol, hormones de croissance.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 4–6h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="srv-card reveal" style="transition-delay:.07s">
+        <div class="srv-icon indigo">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="srv-name">Microbiologie</div>
+        <div class="srv-desc">Bactériologie, virologie, parasitologie, mycologie — cultures avec antibiogramme, identification des agents pathogènes et suivi thérapeutique.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 24–72h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="srv-card reveal" style="transition-delay:.14s">
+        <div class="srv-icon rose">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <div class="srv-name">Hématologie &amp; Immunohématologie</div>
+        <div class="srv-desc">Numération formule sanguine (NFS), bilan de coagulation, groupage sanguin, RAI, et explorations hématologiques spécialisées.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 1–2h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+      <div class="srv-card reveal" style="transition-delay:.21s">
+        <div class="srv-icon sky">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+        </div>
+        <div class="srv-name">Spermiologie &amp; Biologie de la Reproduction</div>
+        <div class="srv-desc">Spermogramme complet, spermocytogramme, vitalité et mobilité des spermatozoïdes, bilan de fertilité masculin et féminin.</div>
+        <div class="srv-meta">
+          <span class="srv-delay"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Résultats en 2–3h</span>
+          <a href="#rdv" class="srv-more">Prendre RDV <svg viewBox="0 0 24 24" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════════════════ -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Photos -->
+      <div class="about-photos reveal">
+        <div class="photo-stack">
+          <div class="photo-main">
+            <img src="images/TAW_0016.jpg" alt="Intérieur du laboratoire" loading="lazy" />
+          </div>
+          <div class="photo-sm">
+            <img src="images/lab2.png" alt="Équipements d'analyse" loading="lazy" />
+          </div>
+          <div class="photo-sm">
+            <img src="images/lab3.png" alt="Zone de prélèvement" loading="lazy" />
+          </div>
+        </div>
+        <div class="about-tag">
+          <div class="about-tag-n">15+</div>
+          <div class="about-tag-l">Années d'excellence</div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="label">À Propos de Nous</div>
+        <h2 class="h2" style="margin-bottom:16px">Un laboratoire de proximité<br>au cœur de Rabat</h2>
+        <p class="body-lg" style="margin-bottom:14px">
+          Le Centre de Biologie Riad Ennakhil est un laboratoire d'analyses de biologie médicale
+          implanté à l'angle de l'Avenue Ennakhil et de l'Avenue Attanoub, à Rabat — à 2 minutes
+          de la Rocade, à proximité de la Polyclinique Internationale RIAD ANNAKHIL.
+        </p>
+        <p class="body-lg">
+          Installés en rez-de-chaussée dans un espace accueillant et facilement accessible,
+          nous mettons un point d'honneur à offrir une prise en charge rapide, précise et
+          humaine à chaque patient.
+        </p>
+        <ul class="about-list">
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Système de management de la qualité certifié pour toutes les analyses</li>
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Résultats disponibles le jour-même pour les prélèvements du matin</li>
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Transmission des résultats par courrier, email ou WhatsApp</li>
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Biologiste disponible pour commenter et expliquer vos résultats</li>
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Service de prélèvement à domicile sur demande</li>
+          <li><div class="chk"><svg viewBox="0 0 24 24" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Analyses en urgence disponibles 24h/24 (troponine, gaz du sang, etc.)</li>
+        </ul>
+        <a href="#rdv" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Prendre Rendez-vous
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PARCOURS PATIENT
+═══════════════════════════════════════════════════════════ -->
+<section id="parcours" class="section-pad">
+  <div class="container">
+    <div class="sec-hd center reveal">
+      <div class="label">Votre Parcours</div>
+      <h2 class="h2">De la prise de rendez-vous<br>à la réception de vos résultats</h2>
+      <p>Un parcours simple et fluide, pensé pour votre confort et votre tranquillité d'esprit.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-t">Prendre Rendez-vous</div>
+        <div class="step-d">En ligne ou par téléphone. Choisissez le créneau qui vous convient — du lundi au samedi, dès 7h du matin.</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.12s">
+        <div class="step-num">02</div>
+        <div class="step-t">Préparer votre Visite</div>
+        <div class="step-d">Suivez les consignes de préparation selon vos analyses prescrites (jeûne, horaires, documents à apporter).</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.24s">
+        <div class="step-num">03</div>
+        <div class="step-t">Prélèvement</div>
+        <div class="step-d">Un prélèvement rapide et soigneux par notre équipe. La plupart des visites prennent moins de 15 minutes.</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.36s">
+        <div class="step-num">04</div>
+        <div class="step-t">Réception des Résultats</div>
+        <div class="step-d">Récupérez vos résultats en main propre, par email ou WhatsApp. Le biologiste reste disponible pour tout commentaire.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     GALERIE
+═══════════════════════════════════════════════════════════ -->
+<section id="galerie" class="section-pad">
+  <div class="container">
+    <div class="sec-hd center reveal">
+      <div class="label">Notre Laboratoire</div>
+      <h2 class="h2">Un environnement moderne<br>conçu pour la précision</h2>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item g1 reveal"><img src="images/TAW_0016.jpg" alt="Espace principal du laboratoire" loading="lazy" /></div>
+      <div class="gal-item g2 reveal" style="transition-delay:.08s"><img src="images/TAW_0035.jpg" alt="Équipements d'analyse" loading="lazy" /></div>
+      <div class="gal-item g3 reveal" style="transition-delay:.16s"><img src="images/lab2.png" alt="Poste d'analyse" loading="lazy" /></div>
+      <div class="gal-item g4 reveal" style="transition-delay:.24s"><img src="images/TAW_0312.jpg" alt="Zone d'accueil" loading="lazy" /></div>
+      <div class="gal-item g5 reveal" style="transition-delay:.32s"><img src="images/lab3.png" alt="Traitement des échantillons" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PRÉPARATION
+═══════════════════════════════════════════════════════════ -->
+<section id="prep" class="section-pad">
+  <div class="container">
+    <div class="sec-hd center reveal">
+      <div class="label">Préparer votre Visite</div>
+      <h2 class="h2">Bien se préparer pour des<br>résultats fiables</h2>
+      <p>Certaines analyses nécessitent une préparation spécifique. Suivez ces recommandations selon vos examens prescrits.</p>
+    </div>
+    <div class="prep-grid">
+
+      <div class="prep-card reveal">
+        <div class="prep-head">
+          <div class="prep-ico">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M18.5 3H6c-1.1 0-2 .9-2 2v5.71c0 3.83 2.95 7.18 6.78 7.29 3.96.12 7.22-3.06 7.22-7v-1h.5c1.93 0 3.5-1.57 3.5-3.5S20.43 3 18.5 3z"/></svg>
+          </div>
+          <div>
+            <h3>Règles de jeûne</h3>
+            <p>Pour les bilans métaboliques et lipidiques</p>
+          </div>
+        </div>
+        <ul class="prep-items">
+          <li><div class="dot"></div><strong>6h de jeûne&nbsp;:</strong>&nbsp; Test respiratoire Helicobacter Pylori (Héli kit)</li>
+          <li><div class="dot"></div><strong>8h de jeûne&nbsp;:</strong>&nbsp; Glycémie à jeun, HGPO, CTX (Cross-laps)</li>
+          <li><div class="dot"></div><strong>12h de jeûne&nbsp;:</strong>&nbsp; Cholestérol total, HDL, LDL, triglycérides, bilan lipidique complet, Apo A &amp; B</li>
+          <li><div class="dot"></div>L'eau pure est autorisée. Pas de café, thé, jus de fruits ni tabac le matin du prélèvement.</li>
+          <li><div class="dot"></div>De préférence le matin. En urgence, les analyses sont effectuées sans jeûne préalable.</li>
+        </ul>
+      </div>
+
+      <div class="prep-card reveal" style="transition-delay:.08s">
+        <div class="prep-head">
+          <div class="prep-ico">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h3>Analyses à heure précise</h3>
+            <p>Horaires à respecter impérativement</p>
+          </div>
+        </div>
+        <ul class="prep-items">
+          <li><div class="dot"></div><strong>Cortisol 8h&nbsp;:</strong>&nbsp; Prélèvement entre 8h et 9h (pic naturel de 8h à 10h)</li>
+          <li><div class="dot"></div><strong>Cortisol 16h&nbsp;:</strong>&nbsp; Prélèvement entre 16h et 17h</li>
+          <li><div class="dot"></div><strong>PTH&nbsp;:</strong>&nbsp; Prélèvement de préférence le matin</li>
+          <li><div class="dot"></div><strong>Estradiol, LH, FSH&nbsp;:</strong>&nbsp; Jours 3 à 5 du cycle menstruel</li>
+          <li><div class="dot"></div><strong>Progestérone&nbsp;:</strong>&nbsp; Jour 21 du cycle menstruel</li>
+        </ul>
+      </div>
+
+      <div class="prep-card reveal" style="transition-delay:.16s">
+        <div class="prep-head">
+          <div class="prep-ico">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 3H8a2 2 0 00-2 2v2h12V5a2 2 0 00-2-2z"/></svg>
+          </div>
+          <div>
+            <h3>Documents à apporter</h3>
+            <p>Pièces obligatoires pour votre prise en charge</p>
+          </div>
+        </div>
+        <ul class="prep-items">
+          <li><div class="dot"></div>Ordonnance médicale de votre médecin prescripteur</li>
+          <li><div class="dot"></div>Carte Nationale d'Identité (CIN)</li>
+          <li><div class="dot"></div>Carte d'assurance maladie (CNOPS, CNSS, CMIM ou assurance privée)</li>
+          <li><div class="dot"></div>Bon de prise en charge si requis par votre organisme assureur</li>
+          <li><div class="dot"></div>Résultats biologiques antérieurs si disponibles (comparaison)</li>
+        </ul>
+      </div>
+
+      <div class="prep-card reveal" style="transition-delay:.24s">
+        <div class="prep-head">
+          <div class="prep-ico">
+            <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3>Prélèvements microbiologiques</h3>
+            <p>Bactériologie, mycologie, parasitologie</p>
+          </div>
+        </div>
+        <ul class="prep-items">
+          <li><div class="dot"></div>Ne pas nettoyer ni désinfecter la zone de prélèvement au préalable</li>
+          <li><div class="dot"></div>Pour les cultures sous antibiothérapie : prélever avant le début du traitement</li>
+          <li><div class="dot"></div>Ou attendre 3 à 5 jours après l'arrêt des antibiotiques</li>
+          <li><div class="dot"></div>Prélèvement urinaire : urine du milieu du jet, de préférence le matin</li>
+          <li><div class="dot"></div>Notre équipe fournit les flacons de recueil et les instructions détaillées</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONVENTIONS
+═══════════════════════════════════════════════════════════ -->
+<section id="conventions" style="background: var(--surface); padding: 56px 0;">
+  <div>
+    <div class="container">
+      <div class="reveal">
+        <div class="conv-label">Nos Conventions &amp; Assurances acceptées</div>
+        <div class="conv-logos">
+          <div class="conv-logo">CNOPS</div>
+          <div class="conv-logo">CNSS</div>
+          <div class="conv-logo">CMIM</div>
+          <div class="conv-logo">AXA Assurance</div>
+          <div class="conv-logo">SAHAM Assurance</div>
+          <div class="conv-logo">Allianz Maroc</div>
+          <div class="conv-logo">Mutuelle ATM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     RENDEZ-VOUS
+═══════════════════════════════════════════════════════════ -->
+<section id="rdv" class="section-pad">
+  <div class="container">
+    <div class="rdv-grid">
+
+      <!-- Info -->
+      <div class="rdv-info reveal">
+        <div class="label">Prise de Rendez-vous</div>
+        <h2 class="h2">Réservez votre<br>créneau en ligne</h2>
+        <p>Évitez l'attente. Réservez en quelques secondes et arrivez directement à l'heure choisie. Les patients sans rendez-vous sont également acceptés.</p>
+        <ul class="rdv-feats">
+          <li><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Disponible du lundi au samedi, de 7h à 20h</li>
+          <li><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Urgences disponibles 24h/24 — 7j/7</li>
+          <li><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Service de prélèvement à domicile sur demande</li>
+          <li><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Confirmation par SMS &amp; email</li>
+          <li><svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Résultats transmis par WhatsApp sans supplément</li>
+        </ul>
+      </div>
+
+      <!-- Form -->
+      <div class="form-card reveal" style="transition-delay:.15s">
+        <h3>Demande de Rendez-vous</h3>
+        <p class="sub">Remplissez ce formulaire et nous vous confirmons dans l'heure.</p>
+        <form id="rdv-form" novalidate>
+          <div class="frow">
+            <div class="fg">
+              <label for="f-prenom">Prénom</label>
+              <input id="f-prenom" type="text" placeholder="Votre prénom" autocomplete="given-name" required />
+            </div>
+            <div class="fg">
+              <label for="f-nom">Nom</label>
+              <input id="f-nom" type="text" placeholder="Votre nom" autocomplete="family-name" required />
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label for="f-tel">Téléphone</label>
+              <input id="f-tel" type="tel" placeholder="+212 6XX XXX XXX" autocomplete="tel" required />
+            </div>
+            <div class="fg">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" placeholder="votre@email.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label for="f-date">Date souhaitée</label>
+              <input id="f-date" type="date" required />
+            </div>
+            <div class="fg">
+              <label for="f-heure">Créneau</label>
+              <select id="f-heure">
+                <option value="">Sélectionner</option>
+                <option>07:00 – 08:00</option>
+                <option>08:00 – 09:00</option>
+                <option>09:00 – 10:00</option>
+                <option>10:00 – 11:00</option>
+                <option>11:00 – 12:00</option>
+                <option>14:00 – 15:00</option>
+                <option>15:00 – 16:00</option>
+                <option>16:00 – 17:00</option>
+                <option>17:00 – 18:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg full">
+              <label for="f-analyse">Type d'analyse</label>
+              <select id="f-analyse">
+                <option value="">Sélectionner une catégorie</option>
+                <option>Bilan sanguin / Biochimie</option>
+                <option>Bilan hormonal</option>
+                <option>Hématologie (NFS, coagulation)</option>
+                <option>Sérologie / Immunologie</option>
+                <option>Microbiologie / Culture</option>
+                <option>Spermiologie</option>
+                <option>Parasitologie</option>
+                <option>Plusieurs analyses / Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="fg full">
+              <label for="f-note">Remarques (optionnel)</label>
+              <textarea id="f-note" placeholder="Précisions sur votre ordonnance, demande de prélèvement à domicile..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="rdv-btn">Envoyer ma demande de rendez-vous →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     URGENCES
+═══════════════════════════════════════════════════════════ -->
+<div id="urgence">
+  <div class="urgence-inner">
+    <div class="urgence-left">
+      <div class="urg-icon">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="urg-text">
+        <strong>Ligne d'Urgence — 24h/24 · 7j/7</strong>
+        <span>Troponine, gaz du sang, bilans urgents — traitement immédiat</span>
+      </div>
+    </div>
+    <div class="urg-phone">05 37 71 53 54</div>
+    <a href="tel:0537715354" class="btn-urg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Appeler maintenant
+    </a>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════════════════════════ -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="sec-hd center reveal">
+      <div class="label">Nous Trouver</div>
+      <h2 class="h2">Venez nous rendre visite</h2>
+      <p>Un accès facile en rez-de-chaussée, dans un environnement calme et agréable au cœur du Riad Ennakhil, Rabat.</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Details -->
+      <div class="contact-details reveal">
+        <h3>Coordonnées</h3>
+        <p class="sub">Notre équipe est disponible pour toute question concernant vos analyses, la facturation ou la prise de rendez-vous.</p>
+
+        <div class="cd-item">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="cd-lbl">Adresse</div>
+            <div class="cd-val">Secteur 11, Bloc Q, Lot n°5<br>Angle Avenue Ennakhil &amp; Avenue Attanoub<br>Rabat 11000</div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.07 6.07l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <div class="cd-lbl">Téléphone</div>
+            <div class="cd-val"><a href="tel:0537715354" style="color:var(--blue-dark); font-weight:600;">05 37 71 53 54</a></div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div>
+            <div class="cd-lbl">Horaires</div>
+            <div class="cd-val">Ouvert 24h/24 — 7j/7<br><span style="font-size:0.82rem; color:var(--ink-muted)">Jours fériés inclus · Urgences toujours disponibles</span></div>
+          </div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-icon"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div>
+            <div class="cd-lbl">Réception des Résultats</div>
+            <div class="cd-val">Retrait sur place · Email · WhatsApp<br><span style="font-size:0.82rem; color:var(--ink-muted)">Sur simple demande, sans frais supplémentaires</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-box reveal" style="transition-delay:.15s">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Secteur 11, Bloc Q, Lot n°5<br>Angle Av. Ennakhil &amp; Av. Attanoub — Rabat 11000</p>
+        <a href="https://maps.google.com/?q=Centre+Biologie+Riad+Ennakhil+Rabat" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Ouvrir dans Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <img src="images/logo.png" alt="Centre de Biologie Riad Ennakhil" loading="lazy" />
+        <div class="logo-name">
+          <strong>Centre de Biologie</strong>
+          <span>Riad Ennakhil</span>
+        </div>
+      </div>
+      <p>Laboratoire d'analyses de biologie médicale à Rabat. Precis, rapide, humain — disponible 24h/24 pour prendre soin de votre santé.</p>
+      <div class="footer-socials">
+        <a href="#" class="soc-btn" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="soc-btn" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </a>
+        <a href="#" class="soc-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Analyses -->
+    <div class="footer-col">
+      <h4>Nos Analyses</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Biochimie &amp; Immunochimie</a></li>
+        <li><a href="#services">Sérologie &amp; Auto-immunité</a></li>
+        <li><a href="#services">Hormonologie</a></li>
+        <li><a href="#services">Hématologie</a></li>
+        <li><a href="#services">Microbiologie</a></li>
+        <li><a href="#services">Spermiologie</a></li>
+      </ul>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#about">À Propos</a></li>
+        <li><a href="#parcours">Votre Parcours</a></li>
+        <li><a href="#prep">Préparer votre Visite</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#rdv">Prendre Rendez-vous</a></li>
+        <li><a href="#contact">Contact &amp; Accès</a></li>
+      </ul>
+    </div>
+
+    <!-- Horaires -->
+    <div class="footer-col">
+      <h4>Horaires &amp; Accès</h4>
+      <div class="footer-hours">
+        <div class="open-pill"><span class="open-dot"></span> Actuellement ouvert</div>
+        <div>Lundi – Dimanche</div>
+        <div style="font-weight:600; color:rgba(255,255,255,0.65);">Ouvert 24h/24 · 7j/7</div>
+        <div style="margin-top:12px; font-size:0.78rem;">
+          Secteur 11, Bloc Q, Lot n°5<br>
+          Rabat 11000<br><br>
+          <a href="tel:0537715354" style="color:rgba(255,255,255,0.5); font-weight:600; text-decoration:none;">05 37 71 53 54</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Centre de Biologie Riad Ennakhil — Tous droits réservés.</span>
+    <span>Secteur 11, Bloc Q, Lot n°5, Rabat 11000 &nbsp;·&nbsp; 05 37 71 53 54</span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════════ -->
+<script>
+  // ── Navbar scroll ──────────────────────────
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ── Hamburger ──────────────────────────────
+  const ham = document.getElementById('ham');
+  const drawer = document.getElementById('drawer');
+  ham.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    ham.classList.toggle('open', open);
+    ham.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  // Close drawer on link click
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      ham.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── Scroll Reveal ──────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Stats counters ─────────────────────────
+  const statCells = document.querySelectorAll('.stat-n[data-target]');
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      statCells.forEach((el, i) => {
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix;
+        let start = null;
+        const fmt = n => target >= 10000 ? (n/1000).toFixed(0)+'&nbsp;000' : n;
+        const step = ts => {
+          if (!start) start = ts;
+          const p = Math.min((ts - start) / 1600, 1);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.innerHTML = fmt(Math.floor(ease * target)) + '<span>' + suffix + '</span>';
+          if (p < 1) requestAnimationFrame(step);
+        };
+        setTimeout(() => requestAnimationFrame(step), i * 100);
+      });
+      statsObs.disconnect();
+    });
+  }, { threshold: 0.4 });
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObs.observe(statsSection);
+
+  // ── Form ───────────────────────────────────
+  document.getElementById('rdv-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('rdv-btn');
+    btn.textContent = '✓ Demande envoyée avec succès !';
+    btn.style.background = '#059669';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Envoyer ma demande de rendez-vous →';
+      btn.style.background = '';
+      btn.disabled = false;
+      this.reset();
+    }, 4000);
+  });
+
+  // ── Set date min to today ──────────────────
+  const dateInput = document.getElementById('f-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+</script>
+</body>
+</html>
